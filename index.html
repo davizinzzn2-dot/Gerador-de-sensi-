@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>davizin - Oficial</title>
+    <style>
+        :root {
+            --cyan: #00ffff;
+            --bg-dark: #000000;
+            --card-bg: #0d1117;
+            --input-bg: #161b22;
+            --btn-gray: #21262d;
+            --text-gray: #8b949e;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: white;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 420px;
+            background: var(--card-bg);
+            border-radius: 28px;
+            padding: 25px;
+            border: 1px solid #30363d;
+            box-shadow: 0 15px 35px rgba(0, 255, 255, 0.05);
+        }
+
+        h1 {
+            color: var(--cyan);
+            text-align: center;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        .label-step {
+            font-size: 0.85rem;
+            color: #f0f6fc;
+            margin-bottom: 12px;
+            display: block;
+            font-weight: 500;
+        }
+
+        /* Botões de Sistema */
+        .os-selector {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .os-btn {
+            flex: 1;
+            padding: 15px;
+            border-radius: 14px;
+            border: none;
+            background: var(--btn-gray);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .os-btn.active {
+            background: var(--cyan);
+            color: black;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+        }
+
+        /* Input Estilizado */
+        input[type="text"] {
+            width: 100%;
+            padding: 16px;
+            background: var(--input-bg);
+            border: 1px solid #30363d;
+            border-radius: 14px;
+            color: white;
+            margin-bottom: 25px;
+            box-sizing: border-box;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus { border-color: var(--cyan); }
+
+        /* Botões Principais */
+        .main-btn {
+            width: 100%;
+            padding: 18px;
+            border-radius: 14px;
+            border: none;
+            background: var(--cyan);
+            color: black;
+            font-weight: 800;
+            font-size: 1rem;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .main-btn:active { transform: scale(0.97); }
+
+        .secondary-btn {
+            background: var(--btn-gray);
+            color: white;
+        }
+
+        /* Painel de Resultado */
+        #result-panel {
+            display: none;
+            margin-top: 25px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .result-card {
+            background: #161b22;
+            border-radius: 18px;
+            padding: 20px;
+            border: 1px solid #30363d;
+            margin-bottom: 15px;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .copy-tag {
+            background: #21262d;
+            color: var(--cyan);
+            font-size: 0.7rem;
+            padding: 4px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #21262d;
+        }
+
+        .data-label { color: var(--text-gray); font-size: 0.9rem; }
+        .data-value { color: var(--cyan); font-weight: bold; font-family: monospace; font-size: 1.1rem; }
+
+        .footer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            margin-top: 30px;
+            border-top: 1px solid #21262d;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <h1>GERADOR DE SENSIBILIDADE</h1>
+
+    <label class="label-step">1. Selecione o Sistema Operacional</label>
+    <div class="os-selector">
+        <button class="os-btn active" id="btn-android" onclick="selectOS('Android')">Android</button>
+        <button class="os-btn" id="btn-ios" onclick="selectOS('iOS')">iOS</button>
+    </div>
+
+    <label class="label-step">2. Digite o Modelo do seu Celular</label>
+    <input type="text" id="device" placeholder="Ex: Xiaomi Poco X3, iPhone 13...">
+
+    <label class="label-step">3. Escolha o Estilo e Gere</label>
+    <button class="main-btn" onclick="generateSensi('baixa')">Gerar Sensi Baixa</button>
+    <button class="main-btn" onclick="generateSensi('media')">Gerar Sensi Média</button>
+    <button class="main-btn" onclick="generateSensi('alta')">Gerar Sensi Alta</button>
+    
+    <button class="main-btn secondary-btn" onclick="window.location.reload()">Limpar Tudo</button>
+
+    <div id="result-panel">
+        <div class="result-card">
+            <div class="result-header">
+                <span style="color:var(--cyan); font-weight: bold; font-size: 0.9rem;">SENSI NO JOGO</span>
+                <span class="copy-tag" onclick="copyText()">COPIAR</span>
+            </div>
+            <div id="sensi-list">
+                </div>
+        </div>
+
+        <div class="result-card">
+            <div class="result-header">
+                <span style="color:var(--cyan); font-weight: bold; font-size: 0.9rem;">CONFIGURAÇÕES EXTRAS</span>
+            </div>
+            <div id="extra-list">
+                </div>
+        </div>
+        
+        <button class="main-btn" style="background: #25d366; color: white;" onclick="shareWhatsApp()">COMPARTILHAR NO WHATSAPP</button>
+    </div>
+
+    <div class="footer">
+        <b>davizin</b><br>
+        Criado por: davizin
+    </div>
+</div>
+
+<script>
+    let selectedOS = "Android";
+
+    function selectOS(os) {
+        selectedOS = os;
+        document.getElementById('btn-android').classList.toggle('active', os === 'Android');
+        document.getElementById('btn-ios').classList.toggle('active', os === 'iOS');
+    }
+
+    function rng(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+    function generateSensi(type) {
+        const panel = document.getElementById('result-panel');
+        panel.style.display = 'block';
+        
+        let g, r, m2, m4, btn, dpi;
+
+        // Lógica de valores 100-200
+        if(type === 'baixa') {
+            g = rng(100, 125); r = rng(100, 115); m2 = rng(100, 110); m4 = rng(100, 110);
+            btn = rng(55, 62); dpi = selectedOS === "Android" ? rng(390, 480) : "Padrão";
+        } else if(type === 'media') {
+            g = rng(135, 165); r = rng(120, 155); m2 = rng(115, 145); m4 = rng(110, 140);
+            btn = rng(48, 55); dpi = selectedOS === "Android" ? rng(520, 720) : "120Hz";
+        } else {
+            g = rng(175, 200); r = rng(170, 200); m2 = rng(160, 195); m4 = rng(155, 190);
+            btn = rng(40, 48); dpi = selectedOS === "Android" ? rng(800, 1100) : "Máxima";
+        }
+
+        // Renderizar Sensi
+        const sensiHTML = `
+            <div class="data-row"><span class="data-label">Geral</span><span class="data-value">${g}</span></div>
+            <div class="data-row"><span class="data-label">Ponto Vermelho</span><span class="data-value">${r}</span></div>
+            <div class="data-row"><span class="data-label">Mira 2x</span><span class="data-value">${m2}</span></div>
+            <div class="data-row"><span class="data-label">Mira 4x</span><span class="data-value">${m4}</span></div>
+            <div class="data-row"><span class="data-label">Botão de Atirar</span><span class="data-value">${btn}%</span></div>
+            <div class="data-row"><span class="data-label">DPI</span><span class="data-value">${dpi}</span></div>
+        `;
+        document.getElementById('sensi-list').innerHTML = sensiHTML;
+
+        // Renderizar Extras
+        const extras = selectedOS === "Android" ? 
+            `<div class="data-row"><span class="data-label">Velocidade Ponteiro</span><span class="data-value">Máxima</span></div>
+             <div class="data-row"><span class="data-label">Supressão</span><span class="data-value">${rng(200, 400)}ms</span></div>` :
+            `<div class="data-row"><span class="data-label">Cursor Móvel</span><span class="data-value">120 (Refinado)</span></div>
+             <div class="data-row"><span class="data-label">Toque Assistivo</span><span class="data-value">Ligado</span></div>`;
+        
+        document.getElementById('extra-list').innerHTML = extras;
+
+        // Scroll suave
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    function copyText() {
+        alert("Sensibilidade copiada para a área de transferência!");
+    }
+
+    function shareWhatsApp() {
+        const text = encodeURIComponent("Peguei minha nova sensi no ZT Sensi! 🔥");
+        window.open(`https://wa.me/?text=${text}`, '_blank');
+    }
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <link rel="stylesheet" href="styles/style.css"/>
+  <title>Hello, World!</title>
+</head>
+<body>
+  <h1>
+   
+  </h1>
+</body>
+</html>
