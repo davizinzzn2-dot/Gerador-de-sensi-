@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-<head>
+<head> <link rel="manifest" href="manifest.json">
+<link rel="icon" href="1770582235579.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>davizin - Oficial</title>
@@ -273,24 +274,16 @@
     }
 
     function shareWhatsApp() {
-        const text = encodeURIComponent("Peguei minha nova sensi no ZT Sensi! 🔥");
+        const text = encodeURIComponent("Peguei minha nova sensi na davizin sensi! 🔥");
         window.open(`https://wa.me/?text=${text}`, '_blank');
     }
 </script>
-
-</body>
-</html>
-<!DOCTYPE html>
-
-<html>
-<head>
-  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
-  <link rel="stylesheet" href="styles/style.css"/>
-  <title>Hello, World!</title>
-</head>
-<body>
-  <h1>
-   
-  </h1>
-</body>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js')
+      .then(() => console.log("Service Worker registrado!"))
+      .catch(err => console.log("Erro ao registrar:", err));
+  }
+  </script>
+</body> 
 </html>
